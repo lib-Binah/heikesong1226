@@ -1,0 +1,165 @@
+/* Match the main glass surfaces while keeping long passages on a quiet background. */
+.studyGrid {display:grid;grid-template-columns:minmax(268px,.78fr) minmax(0,2fr);gap:18px 22px;align-items:start;grid-template-rows:auto 1fr}
+.studyGrid>* {min-width:0}
+.bookSidebar,.bookStats,.bookManage,.importProgress {padding:21px 23px}
+.bookSidebar {display:block;max-height:none;align-self:start}
+.bookSidebar>.between {margin-top:12px}
+.editorNote {display:block;font-size:14px;line-height:1.7;color:#70450b;border-left:3px solid #d69631;padding:8px 12px;background:#fff5dcd6;border-radius:5px;margin-top:8px}
+.lesson {grid-column:2;grid-row:1/3;padding:26px 30px;min-height:465px}
+.bookCover,.bookActions,.bookToolbar,.importProgress h2,.readerHead>div,.busyBook,.bookFoot,.pageLink,.studyTabs {display:flex;align-items:center;gap:10px}
+.bookToolbar,.bookManage>.between,.bookSidebar>.between {flex-wrap:wrap;min-width:0;max-width:100%}
+.bookManage h2,.studyGrid {overflow-wrap:anywhere}
+.bookToolbar select,.studyGrid select {text-overflow:ellipsis;min-width:0}
+.bookToolbar select {max-width:min(40vw,235px);border-radius:24px;backdrop-filter:blur(14px)}
+.bookCover {gap:14px;margin-bottom:18px}
+.bookSpine,.introBook {display:grid;place-items:center;background:linear-gradient(135deg,#72c9ff,#246ff3 50%,#384bc0);color:white;border:1px solid #ffffffb5;box-shadow:inset 2px 2px 4px #ffffff5e,0 5px 12px #0b4cb329}
+.bookSpine {width:44px;height:58px;flex-shrink:0;border-radius:5px 12px 12px 5px;box-shadow:inset 4px 0 1px #ffffff55,0 5px 12px #0b4cb329}
+.introBook {width:76px;height:76px;border-radius:24px;margin-bottom:3px}
+.bookCover h2,.bookStats h2 {font-size:17px;overflow-wrap:anywhere}
+.bookSidebar select {width:100%;padding:10px 11px}
+.bookSidebar .sectionPicker {display:none}
+.bookSidebar .wholeBook {grid-column:1/-1;margin-bottom:14px}
+.catalogSearch {grid-column:1/-1;margin-bottom:12px}
+.catalogSearch summary {cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--blue);font-size:13px}
+.catalogSearch input {margin:9px 0 4px;min-width:0;width:100%;border-radius:12px;background:#ffffffca;padding:9px 10px;font-size:14px;border:1px solid var(--edge)}
+.catalogMatches,.bookSections {display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-height:312px;overflow-y:auto;scrollbar-width:thin}
+.catalogMatches button {display:block;text-align:left;border-radius:12px;padding:8px 10px;background:#ffffff8c}
+.catalogMatches button:hover {background:#fff}
+.catalogMatches small {margin-top:3px}
+.bookSections {margin:14px -4px}
+.bookSections button {padding:11px 12px;border-radius:14px;justify-content:space-between;text-align:left;line-height:1.6;overflow-wrap:anywhere}
+.bookSections button span {min-width:0}
+.bookSections button small {flex-shrink:0}
+.bookSections button:hover,.studyTabs button:hover {background:#ffffff69}
+.bookSections button[aria-pressed=true],.studyTabs button[aria-pressed=true]{background:#ffffffcf;color:var(--blue);font-weight:650;box-shadow:var(--raised)}
+.bookActions {justify-content:space-between;padding:15px 0 4px;border-top:1px solid var(--edge);flex-wrap:wrap}
+.bookActions a,.pageLink,.bookSidebar .link,.passageBlock .link {display:inline-flex;align-items:center;gap:4px;color:var(--blue);font-size:13px;font-weight:550;white-space:nowrap}
+.bookStats>small {padding-top:6px}
+.bookStats .reviewEntry{padding-bottom:6px;overflow-wrap:anywhere}
+.lesson>.between {flex-wrap:wrap}
+.lesson>.between>.grow {min-width:min(180px,100%)}
+.lesson>.between select {max-width:min(100%,240px);padding:9px 11px;border-radius:16px}
+.lesson h2 {font-size:22px;overflow-wrap:anywhere}
+.studyTabs {margin:21px 0 23px;background:#d1e1f969;border:var(--rim);padding:4px;border-radius:21px;gap:3px;flex-wrap:wrap}
+.studyTabs button {flex:1;padding:10px 6px;white-space:nowrap;gap:5px;border-radius:17px}
+.bookActivity {background:linear-gradient(125deg,#ffffffe0,#f4f8ffcd);padding:20px 23px;border-radius:20px;border:var(--rim)}
+.bookActivity>small {margin-top:12px}
+.bookActivity .between>*,.lessonTeacher>div {min-width:0;max-width:100%}
+.lessonTeacher {display:flex;align-items:center;gap:11px;margin:14px 0 6px}
+.lessonTeacher .roleIcon {width:38px;height:38px}
+.lessonTeacher b {font-size:14px}
+.lessonTeacher small {margin-top:2px}
+.between>.lessonTeacher {margin:0;flex:1;min-width:min(230px,100%)}
+.bookActivity h3 {margin:16px 0 12px;font-size:18px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+.bookActivity .between,.bookEvidence .between {flex-wrap:wrap}
+.readerHead {padding-bottom:10px}
+.readerHead .icon {width:32px;height:32px}
+.passageBlock,.bookEvidence>div,.retrieval article {padding:14px 1px;border-top:1px solid var(--edge);overflow-wrap:anywhere}
+.passageBlock .link {padding:4px 0}
+.passageBlock p {font-size:16px;line-height:1.95;margin:7px 0 0;color:#1e344c;white-space:pre-wrap}
+.actionsBook {margin:15px 0 0}
+.bookActivity .primary {padding:11px 19px;min-height:41px;font-size:14px;white-space:nowrap}
+.bookForm {margin:15px 0}
+.bookForm textarea {width:100%;min-height:94px;resize:vertical;font:inherit;font-size:15px;line-height:1.6;background:#ffffffce;color:var(--ink);padding:14px 16px;border:1px solid var(--edge);border-radius:15px;outline-color:#2278f7;margin-bottom:7px}
+.bookForm .between small {flex:1;min-width:100px}
+.bookFormula {display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-wrap:normal;white-space:nowrap;scrollbar-width:thin;padding:.12em .08em;line-height:1.25}
+.bookFormula.display {display:block;margin:.4em auto;width:fit-content;padding-block:.35em}
+.bookFormula .katex-display {margin:0}
+.bookFormula .katex {font-size:1.12em}
+.bookEvidence mark .bookFormula {background:inherit}
+/* The app-wide .option span rule would turn every KaTeX glyph into a badge. */
+.bookActivity .options.long {grid-template-columns:minmax(0,1fr)}
+.bookOption {padding:12px 16px;min-height:60px;border-radius:16px;border:var(--rim);background:#ffffffb3;gap:12px;text-align:left;justify-content:flex-start}
+.bookOption:hover:not(:disabled) {border-color:#6a9ffd}
+.bookOption>span {display:grid;place-items:center;color:#40567a;font-weight:600;background:#e2ecfbde;width:30px;height:30px;flex-shrink:0;border-radius:50%}
+.bookOption>b {min-width:0;flex:1;font-size:16px;line-height:1.65;font-weight:500;white-space:pre-wrap}
+.bookOption.chosen {--state:#246efe;background:#e6f0ffeb}
+.bookOption.right {--state:#037e61;background:#e4fff1db}
+.bookOption.wrong {--state:#c34630;background:#fff0e6de}
+.bookOption:is(.chosen,.right,.wrong) {opacity:1;border-color:var(--state);color:var(--state)}
+.bookOption:is(.chosen,.right,.wrong)>span {background:var(--state);color:white}
+.sourceLinks {display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.sourceLinks .link {padding:0;gap:3px;font-size:13px;color:var(--blue)}
+.bookEvidence>div {margin-top:8px}
+.bookEvidence p,.retrieval p {font-size:14px;margin-top:6px;white-space:pre-wrap}
+.bookEvidence mark {color:inherit;background:#ffe6a1ab;border-bottom:1px solid #bc7c0b73}
+.passageBlock b,.lesson .notice,.bookStats b {overflow-wrap:anywhere}
+.bookEvidence small,.bookActivity b {overflow-wrap:anywhere}
+.bookEvidence .between>small {flex:1;min-width:min(180px,100%)}
+.retrieval details p {margin-top:11px}
+.retrieval>.soft {margin-top:16px;white-space:normal}
+.bookActivity summary,.ragDetails summary {color:var(--blue);cursor:pointer;font-size:14px;font-weight:600}
+.ragDetails summary {display:flex;align-items:center;gap:7px}
+.ragDetails {max-height:260px;overflow-y:auto;scrollbar-width:thin}
+.ragDetails small {margin:6px 0;overflow-wrap:anywhere}
+.busyBook {color:var(--blue);margin:15px 0}
+.bookFoot {background:#f2f7ffbf;backdrop-filter:blur(14px);padding:11px 18px;border-radius:17px;margin-top:18px;width:fit-content}
+.bookManage>*+*,.importProgress>*+* {margin-top:18px}
+.importProgress .progress {margin:16px 0 0}
+.bookIntro {display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:64px 24px}
+.bookIntro h2 {font-size:25px}
+.bookIntro .bookToolbar {justify-content:center;margin:12px 0}
+.continueBook {width:100%;padding:17px 22px;text-align:left;color:var(--blue);overflow-wrap:anywhere}
+.workspace aside:has(.continueBook){max-height:none}
+@media(max-width:1240px) and (min-width:881px){
+ nav a {padding-inline:12px}
+ .tools:has(.soft) .username {display:none}
+ .lesson {padding:20px}
+ .studyTabs button svg {display:none}
+ .studyGrid {gap:16px;grid-template-columns:280px minmax(0,1fr)}
+ .bookSidebar,.bookStats {padding:18px}
+}
+@media(max-width:1070px) and (min-width:881px){
+ nav a {padding-inline:9px;font-size:14px}
+ .topinner {gap:8px}
+ .tools .username,.tools:has(.soft) .profileButton svg {display:none}
+ .tools:has(.soft) .profileButton {padding:5px}
+ .brand{font-size:21px}
+}
+@media(max-width:970px) and (min-width:881px){
+ nav a {padding-inline:8px}
+ nav a svg {display:none}
+}
+@media(max-width:880px){
+ nav {width:min(584px,calc(100% - 24px))}
+ .studyGrid {display:flex;flex-direction:column;gap:14px}
+ .studyGrid>* {width:100%}
+ .bookSidebar {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ .bookSidebar .sectionPicker {display:block}
+ .catalogSearch,.bookSidebar .wholeBook {margin-bottom:0}
+ .bookCover {margin:0;grid-column:1/-1}
+ .bookSections {display:none}
+ .bookActions {padding:0;border:0}
+ .lesson {min-height:0;padding:22px}
+ .bookSidebar>.between {justify-content:flex-end}
+ .bookSpine {width:36px;height:43px}
+}
+@media(max-width:680px){
+ nav a {flex-direction:column;gap:4px;font-size:12px;padding:7px 1px}
+ .bookSidebar,.lesson,.bookStats,.bookManage {padding:16px}
+ .bookSidebar .bookActions,.bookSidebar>.between {grid-column:1/-1;justify-content:space-between}
+ .bookSidebar .link {padding:0}
+ .bookSidebar select,.lesson>.between select {padding:9px 6px;font-size:14px}
+ .studyTabs {margin:14px 0}
+ .studyTabs button {padding:10px 3px;font-size:13px}
+ .studyTabs button svg {display:none}
+ .bookActivity {padding:14px}
+ .bookOption {padding:10px;gap:8px}
+ .bookOption>b {font-size:15px}
+ .bookOption>span {width:26px;height:26px}
+ .passageBlock p {font-size:15px}
+ .lesson h2 {font-size:19px}
+ .bookIntro {padding:35px 18px}
+ .bookIntro h2 {font-size:21px}
+ .bookToolbar select {max-width:46vw}
+ .bookForm textarea,.catalogSearch input {font-size:16px}
+}
+@media(max-width:460px){
+ .studyTabs button {flex-basis:29%;padding-block:7px}
+ .studyTabs {border-radius:16px}
+ .bookSidebar select {grid-column:1/-1}
+ .lesson>.between select {max-width:100%;width:100%}
+ .bookIntro .bookToolbar {flex-direction:column}
+ .bookIntro .bookToolbar button {width:100%}
+}
+@media(max-width:355px){nav a {font-size:11px}}

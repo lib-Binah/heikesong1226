@@ -1,0 +1,59 @@
+# Local credentials and developer configuration
+.env
+.env.*
+.envrc
+.env-*
+!/.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private library, learner profiles, OCR and embeddings
+.data/
+.models/
+*.sqlite*
+*.db
+*.db-*
+*.onnx
+*.traineddata*
+*.ref
+*.project
+
+# Only the sample and these three selected textbooks are tracked.
+*.[pP][dD][fF]
+!/textbooks/常微分方程/王高雄《常微分方程》（第四版）.pdf
+!/textbooks/常微分方程/王高雄《常微分方程》（第四版）习题详解.pdf
+!/textbooks/数学分析/数学分析习题解答（上下册完整版）.pdf
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/learnmind-sample.pdf
+/doc/Memorax黑客松-赛道命题手册*.md
+/doc/MemoraX-空实现测试.png
+
+# Dependencies, builds and local artifacts
+node_modules/
+dist/
+.vite/
+coverage/
+.cache/
+*.log
+*.tmp
+*.bak
+*.zip
+*.7z
+*.tar.gz
+__pycache__/
+*.py[cod]
+.venv/
+
+# IDE and operating system files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*:Zone.Identifier

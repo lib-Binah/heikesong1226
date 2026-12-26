@@ -1,0 +1,56 @@
+.pdfSheet {
+ width:100%;
+ min-width:0;
+ overflow-anchor:none;
+}
+.pdfSheetPaper {
+ position:relative;
+ width:100%;
+ margin-inline:auto;
+ background:#fff;
+ box-shadow:0 2px 6px #15355712,0 8px 24px #1535570c;
+}
+.pdfSheetPaper canvas {display:block;width:100%;height:auto}
+.pdfSheetMessage {
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ min-height:120px;
+ padding:14px;
+ text-align:center;
+ font-size:14px;
+ color:var(--sub,#526584);
+}
+.pdfSheetMessage[role=alert] {flex-direction:column}
+/* PDF.js TextLayer positions glyphs with these custom properties. */
+.pdfSheetText {
+ position:absolute;
+ inset:0;
+ overflow:clip;
+ transform-origin:0 0;
+ line-height:1;
+ text-align:initial;
+ letter-spacing:normal;
+ word-spacing:normal;
+ text-size-adjust:none;
+ forced-color-adjust:none;
+ --scale-round-x:1px;
+ --scale-round-y:1px;
+ --min-font-size:1;
+}
+.pdfSheetText[data-main-rotation="90"] {transform:rotate(90deg) translateY(-100%)}
+.pdfSheetText[data-main-rotation="180"] {transform:rotate(180deg) translate(-100%,-100%)}
+.pdfSheetText[data-main-rotation="270"] {transform:rotate(270deg) translateX(-100%)}
+.pdfSheetText :is(span,br) {
+ position:absolute;
+ color:transparent;
+ white-space:pre;
+ transform-origin:0 0;
+ font-size:calc(var(--total-scale-factor) * var(--min-font-size) * var(--font-height,0px));
+ transform:rotate(var(--rotate,0deg)) scaleX(var(--scale-x,1)) scale(calc(1 / var(--min-font-size)));
+ cursor:text;
+ user-select:text;
+}
+.pdfSheetText .markedContent {display:contents}
+.pdfSheetText ::selection {background:rgba(36,128,255,.24);color:transparent}

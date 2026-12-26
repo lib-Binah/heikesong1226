@@ -1,0 +1,127 @@
+.lesson h2,.goalBar h2 {text-wrap:balance}
+.projectBuilder {max-width:850px;margin:0 auto;padding:26px 30px}
+.projectBuilder .between {flex-wrap:wrap}
+.projectBuilder .sharedNotice {margin-top:12px;padding:11px 14px;background:#f4f9ffc7;border-radius:14px;font-size:14px}
+.projectBuilder .actions {border-top:1px solid var(--edge);padding-top:18px;margin-top:20px}
+.projectBuilder label {margin:18px 0 26px}
+.projectBuilder .actions button {min-width:max-content}
+.projectBuilder label input,.projectFile input {width:100%;background:#ffffffbf}
+.projectBuilder .between+small {margin:6px 0 14px}
+.projectFiles {display:grid;gap:10px}
+.projectFile {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:14px;border-radius:18px;background:#ffffff63;border:var(--rim)}
+.projectFile>svg {color:var(--blue)}
+.projectFile .icon {color:#a33834}
+.projectFile select {min-width:115px}
+.projectFile small {margin-top:4px;overflow-wrap:anywhere}
+.dropProject {background:#fff8;border:1.5px dashed #2978ea77;border-radius:19px;display:flex;flex-direction:column;gap:8px;width:100%;padding:38px 16px;margin-top:18px;color:var(--blue)}
+.dropProject b {font-size:18px}
+.dropProject span {color:var(--body)}
+.goalBar {display:flex;align-items:center;padding:16px 22px;gap:14px;margin-bottom:18px;border-radius:22px;overflow-wrap:anywhere}
+.goalBar h2 {font-size:17px}
+.goalMark {border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#ebf3ff9c);box-shadow:var(--raised);color:var(--blue);width:42px;height:42px;flex-shrink:0}
+.goalBar .primary,.goalBar .soft {font-size:14px;min-height:38px;padding:9px 15px}
+.goalBar .bookToolbar {justify-content:flex-end;gap:14px}
+.projectHead .switchProject {gap:6px;padding:7px 11px;white-space:nowrap;color:#234575;background:#ffffff9c;border:1px solid #fffe;border-radius:var(--round);font-size:14px;font-weight:600}
+.projectHead .switchProject span {font-variant-numeric:tabular-nums;font-size:12px;padding:0 6px;border-radius:var(--round);color:var(--blue);background:#daeaff;line-height:19px}
+.projectHead .switchProject:hover {background:white}
+dialog.projectShelf {width:min(580px,calc(100vw - 28px))}
+.projectShelf .dialogInner {display:flex;flex-direction:column;gap:14px;max-height:87dvh}
+.projectShelf .dialogInner>header {margin:0}
+.projectShelf .inputIcon {max-width:none;flex:none}
+.projectShelf .inputIcon input {background:#fff9;min-width:0}
+.shelfList {display:grid;gap:10px;overflow:auto;padding:5px;margin:-5px;overscroll-behavior:contain;scrollbar-width:thin}
+.shelfList button {display:flex;align-items:stretch;flex-direction:column;text-align:left;padding:14px 16px;border-radius:18px;border:1px solid #fff;background:#ffffff96;overflow-wrap:anywhere}
+.shelfList button[aria-current=true] {background:#e6f2ffbf;border-color:#5a9aff99}
+.shelfList button:hover {background:white;border-color:#72a5f5}
+.shelfTitle {display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--blue)}
+.shelfTitle b {font-size:16px}
+.shelfTitle span {display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap}
+.shelfMaterial {display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:6px;color:var(--muted);font-size:13px;line-height:1.5;font-weight:400}
+.shelfMaterial .sourceTag {margin:0}
+.shelfMaterial span:last-child {white-space:nowrap;font-variant-numeric:tabular-nums}
+.shelfEmpty {text-align:center;padding:20px 0}
+.shelfList:not(:empty)+.shelfEmpty {display:none}
+@media(max-width:650px){
+ .projectHead .switchProject {font-size:12px;gap:2px;padding:6px}
+ .projectHead .switchProject>svg:first-child {display:none}
+ .shelfList button {padding:13px 11px}
+ .shelfTitle b {font-size:15px}
+}
+.projectTitle {min-width:0;overflow-wrap:anywhere}
+.projectTitle h1 {font-size:clamp(24px,3.2vw,32px);line-height:1.38}
+.projectTitle p {font-size:14px}
+.projectHead {flex-wrap:wrap;padding-top:32px;padding-bottom:21px}
+.projectHead>.projectTitle {flex:1;min-width:min(100%,285px)}
+.projectHead .bookToolbar {max-width:100%}
+.materials {display:grid;gap:5px;margin-bottom:15px;padding-bottom:14px;border-bottom:1px solid var(--edge);grid-column:1/-1}
+.materials button {justify-content:flex-start;min-width:0;color:var(--body);font-weight:500;text-align:left;gap:10px;padding:9px 11px;border-radius:13px;font-size:14px;line-height:1.5}
+.materials button[aria-pressed=true] {background:#fffC;box-shadow:var(--raised);font-weight:600}
+.materials button:hover {background:#ffffff87}
+.materials small,.sourceTag {white-space:nowrap;font-size:12px;font-weight:600;padding:2px 6px;color:var(--blue);border-radius:7px;background:#e0ecff;flex-shrink:0}
+.materials small.answer,.sourceTag.answer {background:#d9f6ed;color:#076252}
+.materials small.reference,.sourceTag.reference {background:#efe8ff;color:#6743aa}
+.sourceTag {display:inline-block;margin-right:5px}
+.materials button span {overflow-wrap:anywhere}
+.materialHeading {display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:14px}
+.materialHeading h2 {font-size:17px}
+.scopeToggle {display:flex;align-items:center;flex-wrap:wrap;column-gap:22px;row-gap:3px;margin:13px 0}
+.scopeToggle label.inline {margin:0;color:var(--blue)}
+.scopeToggle label input {flex-shrink:0}
+.goToProject {padding:6px 0;margin-top:10px}
+.projectReview {min-width:0;overflow-wrap:anywhere}
+.projectReview .reviewEntry {text-align:left}
+.projectReview .reviewEntry>span:last-child {white-space:nowrap}
+.projectReview .reviewEntry small {font-size:12px}
+.projectManageList {display:grid;gap:10px}
+.projectManageList article {background:#fff7;padding:16px;border-radius:16px}
+.projectManageList .between {flex-wrap:wrap;margin-bottom:10px;overflow-wrap:anywhere}
+.projectManageList .between .grow {min-width:min(190px,100%)}
+.projectManageList .between .bookToolbar {flex-wrap:wrap}
+.projectManageList .secondary {padding:8px 14px;font-size:14px}
+.projectManageList .bookActions {border:none;padding:0}
+.projectHead .bookToolbar .primary {white-space:nowrap}
+.projectRecordMode {display:flex;gap:4px;width:fit-content;max-width:100%;margin-top:28px;padding:4px;background:var(--surface);backdrop-filter:var(--glass);border:var(--rim);border-radius:24px}
+.projectRecordMode button {border-radius:24px;padding:10px 16px;color:var(--body)}
+.projectRecordMode button[aria-pressed=true] {background:#fffd;box-shadow:var(--raised);color:var(--blue);font-weight:600}
+.projectRecordMode+.head {padding-top:16px;flex-wrap:wrap}
+.projectRecordMode+.head>div {max-width:100%}
+.projectRecordMode~.library select {max-width:min(320px,100%)}
+.projectEntry {display:flex;align-items:center;gap:12px;border-top:1px solid var(--edge);padding:18px 0}
+.projectEntry,.projectGrowth,.projectObjective {overflow-wrap:anywhere}
+.projectEntry h3 {padding:5px 0}
+.projectWeak {padding:6px 10px;background:#fff5dce0;color:#834f10;border-radius:10px;font-size:13px}
+.projectObjective {padding:21px 26px;margin-bottom:20px}
+.projectObjective small {margin-top:5px}
+.projectGrowth h2 {margin-top:4px;overflow-wrap:anywhere}
+.projectGrowth .metrics strong {font-size:24px}
+.projectGrowth .progress {margin-bottom:14px}
+@media(max-width:880px){
+ .materials {margin:0;padding-bottom:8px}
+ .materials button {padding:7px 8px}
+ .goalBar {flex-wrap:wrap;padding:14px 18px}
+ .goalBar .grow {min-width:min(220px,100%)}
+ .goalBar .bookToolbar {justify-content:flex-start}
+ .projectBuilder {padding:20px}
+ .projectHead {padding-top:25px}
+}
+@media(max-width:600px){
+ .projectEntry {display:block}
+ .projectWeak {display:inline-block;margin-top:8px}
+ .projectRecordMode {margin-top:20px}
+ .projectRecordMode button {font-size:13px;padding:9px 12px}
+ .projectGrowth .metrics strong {font-size:20px}
+ .projectHead .bookToolbar {width:100%;flex-wrap:nowrap}
+ .projectHead .bookToolbar .primary {font-size:14px;padding:10px 14px}
+ .projectFile {grid-template-columns:minmax(0,1fr) auto;padding:10px;gap:7px}
+ .projectFile>div {grid-column:1/-1}
+ .projectFile>svg {display:none}
+ .projectFile select,.projectFile input {padding:10px}
+ .projectBuilder .actions button {width:100%}
+ .goalBar {gap:9px}
+ .goalBar .bookToolbar {justify-content:flex-end;width:100%;gap:8px 12px}
+ .goalBar .primary,.goalBar .soft {font-size:13px;padding:8px 11px}
+ .goalBar h2 {font-size:16px}
+ .goalBar .goalMark {align-self:flex-start;width:32px;height:32px}
+ .goalBar .grow {min-width:0}
+ .materialHeading h2 {font-size:16px}
+}

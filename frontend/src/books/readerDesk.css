@@ -1,0 +1,261 @@
+/* Keep the global glass navigation, with a single workspace below it. */
+.scene:has(.readerDesk) {height:100dvh;min-height:0;display:flex;flex-direction:column}
+.scene:has(.readerDesk) .topinner, main.shell:has(.readerDesk) {width:calc(100% - clamp(32px,6vw,110px));max-width:1740px}
+.scene:has(.readerDesk) .topinner {padding-top:15px}
+main.shell:has(.readerDesk) {display:flex;flex-direction:column;flex:1;min-height:0;padding:0 0 20px;margin-block:0}
+main:has(.readerDesk)>footer,main:has(.readerDesk)>.bookFoot {display:none}
+main:has(.readerDesk) .projectHead {padding:16px 3px;flex-wrap:nowrap}
+main:has(.readerDesk) .projectTitle {min-width:0}
+main:has(.readerDesk) .projectTitle h1 {font-size:22px;letter-spacing:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+main:has(.readerDesk) .projectTitle p {display:none}
+main:has(.readerDesk) .projectHead .primary {min-height:35px;padding:8px 16px;font-size:14px}
+main:has(.readerDesk) .projectHead .bookToolbar {flex-wrap:nowrap;width:auto}
+main:has(.readerDesk) .projectHead .layoutSwitch {padding:7px 14px;color:#234575}
+.readerDesk {isolation:isolate;position:relative;display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,min(var(--readerWidth),100% - 384px)) 18px minmax(0,1fr)}
+.readerDesk:has(.catalogShade) {z-index:7}
+.readerDesk :is(.materialSwitch,.scopeSelect,.linkToggle),.readerDesk label select {margin:0}
+.readerDesk .linkToggle input {border:0;padding:0}
+.readerDesk .deskDrawer .bookSidebar .sectionPicker {display:none}
+.deskDrawer .bookSidebar .catalogSearch {margin:12px 0}
+.deskDrawer .bookSidebar .bookActions {padding-top:10px}
+.deskDrawer .goalBar h2 {margin:6px 0}
+.deskDrawer .bookSidebar .materials {margin-bottom:12px}
+.scene:has(.focusDesk) .top, main:has(.focusDesk) .projectHead {display:none}
+.scene main.shell:has(.focusDesk) {width:calc(100% - 28px);max-width:none;padding:14px 0}
+.deskLeft,.deskRight {min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;border-radius:24px}
+.deskRight {background:var(--sheen),linear-gradient(155deg,#ffffff82,#f3f7ff65),var(--surface);container-type:inline-size}
+.deskDivider {cursor:col-resize;display:flex;align-items:center;justify-content:center;touch-action:none;outline-offset:-4px;user-select:none}
+.deskDivider i {height:58px;width:5px;background:#fff9;border-radius:8px;box-shadow:0 1px 4px #103a7a40}
+.deskDivider:hover i,.deskDivider:focus-visible i,.deskDivider:active i {background:#2278f7}
+.deskDivider:focus-visible {outline:none}
+.deskDivider:focus-visible i {box-shadow:0 0 0 3px #fff}
+.mobileDeskTabs {display:none}
+.deskBar,.sheetTools,.sheetFoot,.deskPage,.pageTools,.zoomTools,.materialSwitch,.deskIcon,.dockContext,.scopeSelect,.linkToggle {display:flex;align-items:center}
+.deskBar,.sheetTools,.sheetFoot {gap:12px;padding:0 20px;flex-shrink:0}
+.deskBar {min-height:69px;border-bottom:1px solid var(--edge)}
+.deskBar button,.sheetTools button,.deskIcon {border-radius:10px;color:#263d5c;font-size:14px}
+.deskCatalog {padding:8px 11px;background:#ffffffa6;box-shadow:var(--raised);white-space:nowrap}
+.deskTitle {min-width:0;flex:1}
+.deskTitle button {display:flex;justify-content:start;max-width:100%;font-size:16px;gap:5px}
+.deskTitle strong,.deskTitle small,.deskGoal,.deskPage,.scopeSelect span {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.deskTitle small {font-size:12px;margin-top:3px}
+.deskGoal {padding:7px 9px;gap:5px}
+.deskGoal.active {color:#075eb5;background:#d2e8ff}
+.deskIcon {width:30px;height:30px;justify-content:center;flex-shrink:0}
+.deskIcon svg {width:17px;height:17px}
+.deskBar button:hover,.sheetTools button:not(:disabled):hover,.deskIcon:hover,.materialSwitch:hover,.scopeSelect:hover {background:#fff9;color:var(--blue)}
+.sheetTools {background:#f9fbff7a;border-bottom:1px solid var(--edge);min-height:49px;gap:8px;padding:0 15px}
+.sheetTools .deskIcon,.sheetTools button,.sheetTools .materialSwitch {font-size:13px;gap:5px}
+.materialSwitch,.scopeSelect {gap:6px;position:relative;cursor:pointer;font-size:13px;color:#264365;white-space:nowrap;padding:6px;border-radius:9px}
+.materialSwitch select,.scopeSelect select {position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.materialSwitch:focus-within,.scopeSelect:focus-within {outline:2px solid var(--blue)}
+.pageTools {gap:4px;margin-inline:auto}
+.deskPage {font-size:13px;gap:6px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.deskPage input {width:44px;text-align:center;border-radius:7px;border:1px solid var(--edge);padding:4px 0;color:var(--ink);background:#fffc}
+.zoomTools {border-right:1px solid var(--edge);padding-right:7px}
+.zoomFactor {min-width:44px;height:30px}
+.switchText {height:30px;padding:0 6px;white-space:nowrap}
+.sheetWell {flex:1;position:relative;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;background:#d4deee99;padding:18px clamp(13px,2.6vw,60px);scrollbar-gutter:stable both-edges}
+.sheetWell,.activityScroll,.chatFeed,.deskDrawer,.deskText {scrollbar-width:thin;scrollbar-color:#738eae77 transparent}
+.sheetWell:focus-visible {outline:2px solid #397fdf;outline-offset:-2px}
+.sheetWell {overflow-anchor:none;scroll-behavior:auto;scrollbar-gutter:stable;padding:14px clamp(10px,1.55vw,26px)}
+.pageStack {position:relative;margin-inline:auto}
+.longSheet {position:absolute;left:0;width:100%;background:#fff;box-shadow:0 3px 10px #213c641a}
+.longSheet .pdfSheetPaper {box-shadow:none}
+.longSheet .deskText {box-shadow:none}
+.unreadableSheet {padding:32px 12px;color:var(--muted);font-size:14px;display:flex;align-items:center;justify-content:center;min-height:165px;flex-wrap:wrap;gap:12px}
+.longSheet:has(.pdfSheetMessage) .pdfSheetMessage {position:absolute;inset:0}
+.deskCatalog[aria-expanded=true] {color:var(--blue);background:#e7f1ff}
+.readerDesk {grid-template-rows:minmax(0,1fr)}
+@media(min-width:1200px) {
+ .readerDesk.railOpen {
+  --railSpace:clamp(228px,18.75vw,306px);
+  grid-template-columns:var(--railSpace) clamp(486px,calc(var(--readerWidth) - var(--railSpace)),calc(100% - var(--railSpace) - 367px)) 18px minmax(0,1fr);
+ }
+ .readerDesk>.chapterRail {margin-right:14px}
+ .railOpen .deskBar {gap:7px;padding-inline:14px}
+ .railOpen .sheetTools {padding-inline:12px;gap:4px}
+ .railOpen .sheetWell {padding:12px 14px}
+}
+@media(min-width:1200px) and (max-width:1350px) {
+ .railOpen .deskGoal span,.railOpen .materialSwitch>svg:first-child {display:none}
+ .railOpen .sheetTools .deskIcon {width:24px}
+ .railOpen .deskTitle button {font-size:15px}
+}
+@media(max-width:1199px) {
+ .readerDesk.railOpen {z-index:7}
+ .railShade {position:absolute;inset:0;background:rgb(12 34 65 / .27);border-radius:23px;z-index:3}
+ .readerDesk>.chapterRail {position:absolute;z-index:4;inset:0 auto 0 0;width:min(340px,92%);background:var(--sheen),#f3f7fff5;box-shadow:0 12px 38px #152c5430}
+}
+@media(max-width:880px) {
+ .readerDesk.railOpen>.chapterRail,.readerDesk.railOpen>.railShade {position:fixed;border-radius:0}
+ .readerDesk.railOpen>.chapterRail {padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
+}
+@media(max-width:480px){
+ .sheetTools .manageReading {width:21px}
+ .sheetTools .manageReading svg {width:15px}
+ .sheetTools:has(.backToRead) a.deskIcon {display:none}
+}
+.sheetFoot {gap:5px;min-height:38px;color:var(--muted);justify-content:space-between;background:#f8fbff9e}
+.sheetFoot button,.sheetFoot small {font-size:12px}
+.sheetFoot button {color:var(--blue);white-space:nowrap}
+.deskLoading {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#eef4fd;color:#37516e;font-size:14px}
+.deskText {margin:auto;max-width:980px;border-radius:6px;padding:16px clamp(15px,2.8vw,68px);background:#fff;box-shadow:var(--raised);font-size:calc(17px * var(--textZoom))}
+.deskText section {padding:20px 0;overflow-wrap:anywhere;line-height:1.7}
+.deskText section+section {border-top:1px solid var(--edge)}
+.deskText .between {align-items:flex-start}
+.deskText button {font-size:13px;color:var(--blue);white-space:nowrap;gap:4px}
+.deskText p {font-size:1em;white-space:pre-wrap;line-height:1.95;margin-top:6px;color:#20364f}
+.deskText .cited {background:#fff7cf;box-shadow:0 0 0 8px #fff7cf;border-radius:10px}
+.catalogShade {position:absolute;inset:0;z-index:2;background:#17345238;border-radius:24px;display:flex;overflow:hidden}
+.deskDrawer {background:#f5f9ffed;max-width:100%;width:410px;padding:14px 21px 20px;overflow:auto;overscroll-behavior:contain}
+.drawerTop {margin-bottom:16px}
+.deskDrawer .bookSidebar,.deskDrawer .bookStats,.deskDrawer .goalBar {box-shadow:none;border:0;border-radius:0;padding:0;background:transparent;backdrop-filter:none;display:block}
+.deskDrawer .bookSections {display:grid}
+.deskDrawer .sectionPicker {display:none}
+.deskDrawer .goalBar,.deskDrawer .bookStats {margin:15px 0 0;border-top:1px solid var(--edge);padding-top:16px}
+.deskDrawer .goalBar .bookToolbar {margin-top:10px;justify-content:start}
+.deskDrawer .goalMark {display:none}
+.deskTabs {display:flex;align-items:center;gap:3px;margin:15px 15px 0;padding:4px;border-radius:18px;border:1px solid #fffd;background:#ccd9f060;min-height:44px}
+.deskTabs button {flex:1;gap:5px;height:35px;white-space:nowrap;border-radius:14px;color:#3a5273;font-size:14px}
+.deskTabs button:last-child {flex:.78}
+.deskTabs button[aria-pressed=true] {font-weight:650;color:var(--blue);background:#fff;box-shadow:var(--raised)}
+.deskTabs button:hover {background-color:#fffa}
+.dockContext {gap:10px;justify-content:space-between;border-bottom:1px solid var(--edge);padding:8px 18px}
+.dockContext small,.linkToggle,.scopeSelect {font-size:13px;line-height:1.4}
+.linkToggle {white-space:nowrap;cursor:pointer;gap:7px;color:#374d6a}
+.linkToggle input {appearance:none;position:relative;cursor:pointer;background:#a3b4ca;border-radius:14px;width:29px;height:17px;margin:0}
+.linkToggle input:checked {background:#2374ec}
+.linkToggle input:before {content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;box-shadow:0 1px 3px #22457d46;background:white}
+.linkToggle input:checked:before {left:14px}
+.activityScroll,.chatFeed {flex:1;overflow:auto;min-height:0;overscroll-behavior:contain;padding:18px}
+.activityScroll .bookActivity {background:transparent;box-shadow:none;border:none;padding:0}
+.activityScroll .bookActivity .between {flex-wrap:wrap}
+.activityScroll .bookForm textarea {resize:vertical}
+.activityScroll .bookForm button {margin-left:auto}
+.activityScroll .bookActivity .options {padding:0;margin:0 0 16px}
+.activityScroll .bookActivity h3 {font-size:16px}
+.activityScroll .scopeToggle {margin:12px 0}
+.activityScroll .bookOption {text-align:left}
+.dockChat:not([hidden]) {flex:1;min-height:0;display:flex;flex-direction:column}
+.chatFeed {position:relative;overflow-wrap:anywhere;padding:20px}
+.chatIntro {padding:clamp(4px,3.5vh,46px) 4% 4px}
+.chatIntro .roleIcon {width:59px;height:59px}
+.chatIntro h2 {margin:16px 0 6px;font-size:21px}
+.chatIntro p {font-size:14px;line-height:1.85}
+.chatIntro p b {font-weight:550}
+.starterList {display:grid;gap:8px;margin-top:19px}
+.starterList button {justify-content:start;padding:12px 14px;gap:10px;color:#20395d;font-size:14px;background:#ffffff85;border-radius:14px;border:1px solid #fffc;text-align:left}
+.starterList button:hover {background:#fff;box-shadow:var(--raised)}
+.starterList button svg {color:#2269d4}
+.starterList button svg:last-child {margin-left:auto;color:#5d708c}
+.chatBottom {padding:6px 15px 12px}
+.composer {padding:12px 13px 10px;border-radius:20px;background:#ffffffed;border:1px solid white;box-shadow:0 3px 14px #1c41631c,inset 0 0 0 1px #8ca8db36}
+.composer:focus-within {box-shadow:0 0 0 2px #4285f0bb,0 4px 12px #2168d416}
+.composerHead,.composerHead span,.composerHead small,.composerFoot,.selectedExcerpt,.chatRefs,.answering {display:flex;align-items:center;gap:7px}
+.composerHead span,.composerHead button,.composerHead small,.composerFoot small,.chatFinePrint {font-size:12px}
+.composerHead span {border-radius:7px;color:#1453af;background:#eaf1ff;padding:4px 7px;gap:4px}
+.composerHead button {color:#415779;margin-left:auto;gap:3px}
+.composer textarea {display:block;width:100%;background:none;font:inherit;font-size:15px;color:var(--ink);line-height:1.65;border:0;outline:none;padding:0 2px;margin:10px 0 4px;resize:none;max-height:12vh}
+.composer textarea::placeholder {color:#77889f}
+.composerFoot small:nth-child(2) {margin-left:auto;color:#607794}
+.sendChat {color:#fff;background:linear-gradient(145deg,#408cff,#1d5de2);height:33px;width:33px;border-radius:50%;box-shadow:0 3px 9px #2561cc44}
+.sendChat:disabled {background:#bdd0eb;box-shadow:none;opacity:1}
+.chatFinePrint {margin:9px 0 0;text-align:center}
+.selectedExcerpt {border-left:3px solid #5793ee;background:#eff4fc;padding:6px;font-size:13px;margin:0 0 8px;border-radius:4px;color:#385674}
+.selectedExcerpt span {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;flex:1}
+.chatPair {margin:0 0 22px}
+.chatLocation {font-size:12px;text-align:center;margin-bottom:10px}
+.chatUser {border-radius:17px 17px 3px 17px;padding:10px 14px;white-space:pre-wrap;margin:0 0 18px auto;background:linear-gradient(140deg,#2875f1,#1d5ce1);color:#fff;width:fit-content;max-width:90%;font-size:15px;line-height:1.7}
+.chatUser blockquote {padding-left:8px;margin:0 0 6px;border-left:2px solid #fffb;font-size:13px;max-height:85px;overflow:auto}
+.chatAnswer {display:flex;align-items:start;gap:10px}
+.chatAnswer .roleIcon {width:32px;height:32px}
+.chatAnswer p {white-space:pre-wrap;color:var(--ink);font-size:15px;line-height:1.85}
+.chatRefs {margin-top:13px;flex-wrap:wrap;gap:6px}
+.chatRefs button {background:#f2f7ffeb;color:#0e54c1;font-weight:550;font-size:12px;padding:7px 9px;gap:4px;border-radius:10px}
+.chatRefs button.answer {color:#046858;background:#d9f6ed}
+.chatRefs details {flex-basis:100%;margin-top:6px;font-size:13px;color:var(--muted)}
+.chatRefs summary {cursor:pointer}
+.chatRefs details div {margin-top:10px;border-left:3px solid #91b7ef;padding-left:10px}
+.chatRefs details p {font-size:14px;color:#364f70}
+.answering {font-size:14px;color:#37516e}
+@container (max-width:415px) {
+ .deskTabs button {font-size:13px}
+ .deskTabs button svg {display:none}
+ .chatIntro {padding:5px}
+ .chatFeed {padding:16px}
+}
+@media (min-width:881px) and (max-width:1180px) {
+ .scene main.shell:has(.readerDesk) {width:calc(100% - 32px)}
+ .deskBar,.sheetTools {padding-inline:10px;gap:6px}
+ .deskBar .deskGoal span,.materialSwitch>svg:first-child {display:none}
+ .zoomTools {padding-right:2px}
+ .deskIcon {width:25px}
+ .sheetWell {padding:14px}
+}
+@media (max-height:790px) {
+ .scene:has(.readerDesk) .topinner {padding-top:8px}
+ main:has(.readerDesk) .projectHead {padding:10px 3px}
+ .chatIntro {padding:0}
+ .chatIntro h2 {margin:9px 0 3px;font-size:18px}
+ .chatIntro .roleIcon {width:42px;height:42px}
+ .starterList {gap:5px;margin-top:13px}
+ .starterList button {padding:8px 12px}
+ .composer textarea {max-height:52px}
+ .chatFinePrint {display:none}
+}
+@media (max-width:880px) {
+ .scene main.shell:has(.readerDesk) {width:calc(100% - 24px);padding-bottom:calc(83px + env(safe-area-inset-bottom))}
+ .scene main.shell:has(.focusDesk) {padding:10px 0}
+ .scene:has(.readerDesk) .topinner {width:calc(100% - 34px)}
+ main:has(.readerDesk) .projectHead {padding:11px 4px;gap:7px}
+ main:has(.readerDesk) .projectTitle h1 {font-size:17px}
+ main:has(.readerDesk) .projectHead .bookToolbar {gap:6px}
+ main:has(.readerDesk) .projectHead .bookToolbar button {font-size:12px;padding:7px 11px;min-height:32px;gap:4px}
+ .readerDesk {display:flex;flex-direction:column;gap:8px}
+ .deskDivider,.showChat .deskLeft,.readerDesk:not(.showChat) .deskRight {display:none}
+ .mobileDeskTabs {display:flex;background:var(--surface);backdrop-filter:var(--glass);border-radius:17px;padding:3px;box-shadow:var(--lens)}
+ .mobileDeskTabs button {flex:1;padding:8px;border-radius:14px;font-size:13px}
+ .mobileDeskTabs button[aria-pressed=true] {color:var(--blue);background:#fffe;box-shadow:var(--raised)}
+ .deskLeft,.deskRight {flex:1;border-radius:20px}
+ .deskBar {padding:0 11px;gap:6px;min-height:56px}
+ .deskTitle button {font-size:14px}
+ .deskBar .deskGoal {padding:6px}
+ .deskBar .deskGoal span {display:none}
+ .sheetTools {gap:4px;padding-inline:9px}
+ .sheetWell {padding:9px;scrollbar-gutter:auto}
+ .sheetFoot {padding:0 12px;min-height:31px}
+ .deskTabs {margin:9px 10px 0}
+ .dockContext {padding:5px 12px}
+ .chatBottom {padding:5px 10px 10px}
+ .chatFinePrint {display:none}
+ .composer textarea {font-size:16px;max-height:52px}
+ .chatIntro {padding:4px}
+ .chatIntro .roleIcon {width:42px;height:42px}
+ .starterList button {padding:10px 11px}
+ .catalogShade {position:fixed;inset:0;z-index:6;border-radius:0}
+ .deskDrawer {border-radius:0;padding-bottom:40px;width:min(100%,410px)}
+ .deskDrawer .bookSections {display:grid}
+ .deskDrawer .sectionPicker {display:none}
+ .deskDrawer .goalBar .bookToolbar {display:flex}
+}
+@media (max-width:580px) {
+ main:has(.readerDesk) .projectHead .bookToolbar button:not(.switchProject) {font-size:0;height:32px;width:32px;padding:0;gap:0}
+ main:has(.readerDesk) .projectHead .bookToolbar .switchProject {padding:5px 7px}
+ .sheetTools .zoomTools {display:none}
+ .deskBar .deskCatalog {font-size:0;gap:0;padding:7px}
+ .materialSwitch>svg:first-child,.switchText svg {display:none}
+ .deskIcon {width:25px}
+ .sheetTools .materialSwitch {padding:4px 2px}
+ .sheetTools .deskPage input {width:33px}
+ .sheetTools .deskPage {gap:3px}
+ .pageTools {gap:1px}
+ .sheetTools {padding-inline:7px;gap:2px}
+ .deskPage span {font-size:12px}
+ .deskText {padding:8px 12px;font-size:calc(15px * var(--textZoom))}
+ .deskText button {font-size:12px}
+}
+@media (max-width:380px) {
+ .sheetTools a.deskIcon,.composerFoot small:nth-child(2) {display:none}
+ .sendChat {margin-left:auto}
+}

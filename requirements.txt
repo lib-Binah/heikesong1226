@@ -1,0 +1,3 @@
+# Optional. Only needed to rebuild the sample PDF via scripts/make-book.py.
+# The application and tests use Node.js dependencies installed with npm ci.
+reportlab==4.4.9

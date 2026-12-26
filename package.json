@@ -1,0 +1,42 @@
+{
+  "name": "learnmind",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env backend/server.mjs --dev",
+    "dev:api": "node --env-file-if-exists=.env backend/server.mjs --api",
+    "dev:web": "vite",
+    "start": "node --env-file-if-exists=.env backend/server.mjs",
+    "build": "vite build",
+    "rag:setup": "node --env-file-if-exists=.env scripts/setup-rag.mjs",
+    "rag:index": "node --env-file-if-exists=.env scripts/index-book.mjs",
+    "rag:scan": "node --env-file-if-exists=.env scripts/scan-book.mjs",
+    "project:index": "node --env-file-if-exists=.env scripts/index-project.mjs",
+    "rag:check": "node scripts/check-rag.mjs",
+    "rag:check:analysis": "node --env-file-if-exists=.env scripts/check-analysis.mjs",
+    "rag:check:ode": "node --env-file-if-exists=.env scripts/check-ode.mjs",
+    "test": "node --test backend/*/*.test.mjs"
+  },
+  "dependencies": {
+    "@huggingface/tokenizers": "0.3.0",
+    "@napi-rs/canvas": "1.2.1",
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "katex": "0.19.1",
+    "lucide-react": "^0.561.0",
+    "onnxruntime-node": "1.31.1",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sqlite-vec": "0.1.9",
+    "tesseract.js": "7.0.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.0"
+  }
+}
